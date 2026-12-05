@@ -52,6 +52,10 @@
   .switch{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
   .switch input{width:auto;transform:scale(1.3)}
   a{color:var(--acc2)}
+  .top{display:flex;align-items:center;gap:10px;margin:-4px 0 6px}
+  .top .home{font-weight:800;font-size:18px;cursor:pointer}
+  .top .home span{color:var(--acc2)}
+  .top .rc{color:var(--mute);font-size:13px;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -113,12 +117,23 @@ async function joinRoom() {
 }
 async function leave(silent) {
   if (!silent && pid) await api("leave");
-  pid = null; room = null; S = null; LS.set("pid", null); LS.set("room", null); clearTimeout(pollT);
+  pid = null; room = null; S = null; revealed = false; lastRound = null; LS.set("pid", null); LS.set("room", null); clearTimeout(pollT);
   history.replaceState(null, "", location.pathname); render();
 }
 
 const isHost = () => S && S.hostId === S.me;
-const pname = (id) => S.players.find((p) => p.id === id)?.name || "?";
+const pname = (id) => S.players.find((p) => p.id === id)?.name || S.round?.names?.[id] || "(left)";
+function topBar() {
+  return `<div class="top"><div class="home grow" onclick="exitRoom()">🎭 Imposter <span>·</span> <span class="rc">${S.room}</span></div>
+    <button class="small ghost" onclick="exitRoom()">Exit ⎋</button></div>`;
+}
+async function exitRoom() {
+  const mid = S && (S.phase === "reveal" || S.phase === "voting");
+  const msg = mid ? "A round is in progress. Leave the room and go to the home screen?" : "Leave this room and go to the home screen?";
+  if (!confirm(msg)) return;
+  tab = "game";
+  await leave();
+}
 
 /* ---------------- views ---------------- */
 function vJoin() {
@@ -176,7 +191,7 @@ function vLobby() {
       ${S.players.filter((p) => p.online).length < 3 ? `<p class="mute center" style="font-size:13px">Need at least 3 players online</p>` : ""}
       <button class="ghost" onclick="if(confirm('Reset all scores?'))act('resetScores')">Reset scores</button>` : `<p class="mute center">Waiting for the host to start…</p>`}
   </div>
-  <button class="ghost" onclick="if(confirm('Leave this room?'))leave()">Leave room</button>`;
+`;
 }
 
 function vCard() {
@@ -239,6 +254,7 @@ function vWords() {
   const list = wordsData.words[wordsCat] || [];
   const custom = new Set(wordsData.custom[wordsCat] || []);
   return `
+  ${pid && S ? `<button class="small sec" style="margin-bottom:6px" onclick="tab='game';render(true)">← Back to room ${S.room}</button>` : ""}
   <h1>Word packs</h1><p class="sub">Add your own titles — they're saved for everyone and show up as categories in the lobby.</p>
   <div class="card"><h2>Add words</h2>
     <label>Category (pick existing or type a new one)</label>
@@ -279,7 +295,7 @@ function render(force) {
   let html;
   if (tab === "words") html = vWords();
   else if (!pid || !S) html = vJoin();
-  else html = { lobby: vLobby, reveal: vReveal, voting: vVoting, results: vResults }[S.phase]();
+  else html = topBar() + { lobby: vLobby, reveal: vReveal, voting: vVoting, results: vResults }[S.phase]();
   $("#app").innerHTML = html;
   $("#tabs").innerHTML = `<div class="tabs"><button class="${tab === "game" ? "on" : ""}" onclick="tab='game';render(true)">🎭 Game</button><button class="${tab === "words" ? "on" : ""}" onclick="tab='words';render(true)">📝 Words</button></div>`;
 }

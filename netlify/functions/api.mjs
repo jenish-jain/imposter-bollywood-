@@ -116,7 +116,7 @@ function startRound(room, words) {
   const n = Math.max(1, Math.min(room.settings.imposters, ids.length - 2));
   const imposters = shuffle([...ids]).slice(0, n);
   room.roundNo += 1;
-  room.round = { no: room.roundNo, category, word, decoy, mode: room.settings.mode, participants: ids, imposters, starter: ids[randomInt(ids.length)], votes: {}, scored: false };
+  room.round = { names: Object.fromEntries(participants.map((p) => [p.id, p.name])), no: room.roundNo, category, word, decoy, mode: room.settings.mode, participants: ids, imposters, starter: ids[randomInt(ids.length)], votes: {}, scored: false };
   room.phase = "reveal";
 }
 
@@ -153,7 +153,7 @@ function view(room, pid, words) {
     categories: Object.keys(words).map((c) => ({ name: c, count: words[c].length })),
     players: room.players.map((p) => ({ id: p.id, name: p.name, score: p.score, online: online(p), inRound: !!r?.participants.includes(p.id), voted: !!r && r.votes[p.id] != null })),
     round: r ? {
-      no: r.no, starter: r.starter, inRound: r.participants.includes(pid), myVote: r.votes[pid] || null, card,
+      no: r.no, starter: r.starter, names: r.names || {}, inRound: r.participants.includes(pid), myVote: r.votes[pid] || null, card,
       results: room.phase === "results" ? { word: r.word, decoy: r.decoy, category: r.category, imposters: r.imposters, tally: r.tally, caught: r.caught } : null,
     } : null,
   };
@@ -305,6 +305,19 @@ export default async (req) => {
         case "leave": {
           room.players = room.players.filter((p) => p.id !== pid);
           if (room.hostId === pid) room.hostId = (room.players.find(online) || room.players[0])?.id || null;
+          const r = room.round;
+          if (r && (room.phase === "reveal" || room.phase === "voting") && r.participants.includes(pid)) {
+            delete r.votes[pid];
+            Object.keys(r.votes).forEach((v) => { if (r.votes[v] === pid) delete r.votes[v]; });
+            const remaining = r.participants.filter((id) => room.players.some((p) => p.id === id));
+            const impsLeft = r.imposters.filter((id) => remaining.includes(id));
+            if (!impsLeft.length || remaining.length < 3) {
+              finishRound(room); // imposter(s) gone or too few players: reveal and move on
+            } else if (room.phase === "voting") {
+              const needed = remaining.filter((id) => room.players.some((p) => p.id === id && online(p)));
+              if (needed.every((id) => r.votes[id])) finishRound(room);
+            }
+          }
           break;
         }
         default: fail("Unknown action");
