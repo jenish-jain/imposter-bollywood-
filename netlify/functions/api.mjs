@@ -86,12 +86,27 @@ function startRound(room, words) {
   if (participants.length < 3) fail("Need at least 3 players online");
   const cats = room.settings.categories.filter((c) => (words[c] || []).length >= 2);
   if (!cats.length) fail("Pick at least one category with 2+ words");
-  const pool = cats.flatMap((c) => words[c].map((w) => [c, w]));
-  let fresh = pool.filter(([c, w]) => !room.recent.includes(`${c}|${w}`));
-  if (!fresh.length) { room.recent = []; fresh = pool; }
-  const [category, word] = fresh[randomInt(fresh.length)];
+  // Category rotation: deal categories from a shuffled "bag" so every selected
+  // category comes up once before any repeats, and never twice in a row.
+  room.catBag = (room.catBag || []).filter((c) => cats.includes(c));
+  if (!room.catBag.length) {
+    room.catBag = shuffle([...cats]);
+    if (cats.length > 1 && room.catBag[0] === room.lastCat) room.catBag.push(room.catBag.shift());
+  }
+  const category = room.catBag.shift();
+  room.lastCat = category;
+
+  // Word: random within the category, avoiding recently used words of that category.
+  const list = words[category];
+  let fresh = list.filter((w) => !room.recent.includes(`${category}|${w}`));
+  if (!fresh.length) {
+    room.recent = room.recent.filter((k) => !k.startsWith(`${category}|`));
+    fresh = list;
+  }
+  const word = fresh[randomInt(fresh.length)];
   room.recent.push(`${category}|${word}`);
-  while (room.recent.length > Math.min(150, Math.floor(pool.length * 0.7))) room.recent.shift();
+  const total = cats.reduce((n, c) => n + words[c].length, 0);
+  while (room.recent.length > Math.min(300, Math.floor(total * 0.7))) room.recent.shift();
   let decoy = null;
   if (room.settings.mode === "decoy") {
     const others = words[category].filter((w) => w !== word);
