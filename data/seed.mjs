@@ -55,6 +55,14 @@ export const SEED = {
     "Fafda", "Jalebi", "Khaman", "Chaat", "Raj Kachori", "Pakora", "Bread Pakora", "Kulfi", "Falooda", "Lassi",
     "Masala Chai", "Maggi", "Chicken 65", "Biryani", "Shawarma", "Frankie", "Poha"
   ],
+  "International Dishes": [
+    "Pizza", "Pasta", "Burger", "French Fries", "Hot Dog", "Sandwich", "Tacos", "Burrito", "Nachos", "Quesadilla",
+    "Sushi", "Ramen", "Dim Sum", "Spring Rolls", "Hakka Noodles", "Manchurian", "Fried Rice", "Chilli Chicken",
+    "Kimchi", "Pad Thai", "Thai Green Curry", "Pho", "Lasagna", "Risotto", "Spaghetti", "Mac and Cheese",
+    "Fish and Chips", "Steak", "Fried Chicken", "Hummus", "Falafel", "Shawarma", "Kebab", "Baklava", "Croissant",
+    "Pancakes", "Waffles", "Donut", "Brownie", "Cheesecake", "Tiramisu", "Macarons", "Churros", "Paella",
+    "Caesar Salad", "Garlic Bread", "Bagel", "Omelette", "Fondue", "Bubble Tea"
+  ],
   "Indian Brands & Products": [
     "Parle-G", "Maggi", "Amul Butter", "Frooti", "Thums Up", "Limca", "Rasna", "Bournvita", "Horlicks", "Boost",
     "Complan", "Haldiram's Bhujia", "Kurkure", "Uncle Chipps", "Hide & Seek", "Good Day", "Monaco", "Krackjack",
