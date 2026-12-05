@@ -141,6 +141,26 @@ function view(room, pid, words) {
 
 /* ---------- handler ---------- */
 export default async (req) => {
+  if (req.method === "GET") {
+    // Health check: open /api in a browser to verify Blobs read/write works.
+    const steps = {};
+    try {
+      const s = rooms();
+      const key = "health-" + randomUUID();
+      const w1 = await s.setJSON(key, { t: Date.now() }, { onlyIfNew: true });
+      steps.write = w1 ?? "no result";
+      const got = await s.getWithMetadata(key, { type: "json" });
+      steps.read = got ? { data: got.data, etag: got.etag } : null;
+      const w2 = got ? await s.setJSON(key, { t: 2 }, { onlyIfMatch: got.etag }) : null;
+      steps.conditionalWrite = w2 ?? "no result";
+      await s.delete(key);
+      const { all } = await allWords();
+      steps.categories = Object.keys(all).length;
+      return json({ ok: true, steps });
+    } catch (e) {
+      return json({ ok: false, steps, error: String(e?.stack || e) }, 500);
+    }
+  }
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   let body;
   try { body = await req.json(); } catch { return json({ error: "Bad JSON" }, 400); }
@@ -274,6 +294,6 @@ export default async (req) => {
   } catch (e) {
     if (e instanceof UserError) return json({ error: e.message }, 400);
     console.error(e);
-    return json({ error: "Server error" }, 500);
+    return json({ error: "Server error: " + String(e?.message || e).slice(0, 200) }, 500);
   }
 };

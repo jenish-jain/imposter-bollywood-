@@ -74,7 +74,9 @@ function toast(msg) { const t = document.createElement("div"); t.className = "to
 async function api(action, body = {}) {
   try {
     const r = await fetch("/api", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, pid, room, ...body }) });
-    const j = await r.json();
+    const txt = await r.text();
+    let j;
+    try { j = JSON.parse(txt); } catch { toast(`Server returned ${r.status} (not JSON) — is the function deployed?`); return null; }
     if (j.error) { toast(j.error); if (j.error === "Room not found") leave(true); return null; }
     return j;
   } catch { toast("Network hiccup — retrying"); return null; }
