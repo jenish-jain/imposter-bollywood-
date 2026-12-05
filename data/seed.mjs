@@ -35,24 +35,24 @@ export const SEED = {
     "Anushka Sharma", "Shraddha Kapoor", "Kriti Sanon", "Tabu", "Juhi Chawla", "Hema Malini"
   ],
   "Bollywood Songs": [
-    "Mere Sapno Ki Rani", "Yeh Dosti", "Mehbooba Mehbooba", "Ek Do Teen", "Choli Ke Peeche", "Tujhe Dekha To",
-    "Mehndi Laga Ke Rakhna", "Didi Tera Devar Deewana", "Pehla Nasha", "Chaiyya Chaiyya", "Kuch Kuch Hota Hai",
-    "Koi Mil Gaya", "Dil Se Re", "Taal Se Taal Mila", "Radha Kaise Na Jale", "Bole Chudiyan", "Suraj Hua Maddham",
-    "Kal Ho Naa Ho", "It's the Time to Disco", "Dhoom Machale", "Kajra Re", "Beedi", "Chak De India",
-    "Masakali", "Zoobi Doobi", "All Izz Well", "Munni Badnaam Hui", "Sheila Ki Jawani", "Chammak Challo",
-    "Senorita", "Tum Hi Ho", "Badtameez Dil", "Balam Pichkari", "Kabira", "Lungi Dance", "London Thumakda",
-    "Gerua", "Tum Se Hi", "Tere Liye", "Kun Faya Kun", "Agar Tum Saath Ho", "Channa Mereya",
-    "Bulleya", "Kar Gayi Chull", "The Breakup Song", "Kala Chashma", "Tamma Tamma Again", "Ghungroo",
-    "Apna Time Aayega", "Ve Maahi", "Kesariya", "Jhoome Jo Pathaan", "Besharam Rang", "Chaleya", "What Jhumka",
-    "Zinda Banda", "Jai Ho", "Desi Girl", "Tujh Mein Rab Dikhta Hai", "Ainvayi Ainvayi", "Ishq Wala Love",
-    "Gallan Goodiyaan", "Tum Jo Aaye", "Pee Loon", "Aankh Marey", "Dilbar", "Mauja Hi Mauja", "Nagada Sang Dhol",
-    "Dola Re Dola", "Saiyaara", "Raataan Lambiyan"
+    "Pappu Can't Dance", "Kabhi Kabhi Aditi", "Pardesi Pardesi", "Ek Ladki Ko Dekha", "Dil To Pagal Hai", "Nashe Si Chadh Gayi", "Raabta", "Hawayein",
+    "Galti Se Mistake", "Ilahi", "Subhanallah", "Dilliwaali Girlfriend", "Matargashti", "Saturday Saturday", "Abhi Toh Party Shuru Hui Hai", "Baby Doll",
+    "Chittiyaan Kalaiyaan", "Lat Lag Gayee", "Tune Maari Entriyaan", "Prem Ratan Dhan Payo", "Jag Ghoomeya", "Ae Dil Hai Mushkil", "The Humma Song", "Swag Se Swagat",
+    "Dil Diyan Gallan", "Coca Cola Tu", "Shayad", "Tujhe Kitna Chahne Lage", "Bekhayali", "Kaise Hua", "Malang", "Burjkhalifa",
+    "Lut Gaye", "Ranjha", "Srivalli", "Apna Bana Le", "Tere Vaaste", "Arjan Vailly", "Satranga", "Pehle Bhi Main",
+    "O Maahi", "Tauba Tauba", "Aaj Ki Raat", "Sajni", "Naina", "Tum Kya Mile", "Phir Aur Kya Chahiye", "Kudmayi",
+    "Ishq Bulaava", "Tera Ban Jaunga", "Qaafirana", "Main Tera Boyfriend", "Kamariya", "Dilbaro", "Ae Watan", "Badri Ki Dulhania",
+    "Bom Diggy Diggy", "Hookah Bar", "Party All Night", "Pallo Latke", "Nachde Ne Saare", "Ghagra", "Dance Basanti",
+    "Jumme Ki Raat", "Hauli Hauli", "Gali Gali", "Mere Mehboob Qayamat Hogi", "Ladki Badi Anjani Hai", "Tip Tip Barsa Paani"
   ],
   "Indian Street Food": [
-    "Pani Puri", "Bhel Puri", "Sev Puri", "Dahi Puri", "Pav Bhaji", "Vada Pav", "Misal Pav", "Dabeli", "Samosa",
-    "Kachori", "Aloo Tikki", "Chole Bhature", "Momos", "Kathi Roll", "Dosa", "Idli", "Medu Vada", "Dhokla", "Khandvi",
-    "Fafda", "Jalebi", "Khaman", "Chaat", "Raj Kachori", "Pakora", "Bread Pakora", "Kulfi", "Falooda", "Lassi",
-    "Masala Chai", "Maggi", "Chicken 65", "Biryani", "Shawarma", "Frankie", "Poha"
+    "Ragda Pattice", "Sev Usal", "Bhutta", "Kanda Bhaji", "Sabudana Vada", "Litti Chokha", "Kachori Sabzi", "Chole Kulche",
+    "Ram Ladoo", "Daulat Ki Chaat", "Moong Dal Chilla", "Bun Maska", "Keema Pav", "Anda Bhurji", "Jhalmuri", "Ghugni",
+    "Mirchi Bajji", "Punugulu", "Pazhampori", "Kothu Parotta", "Sundal", "Mysore Bonda", "Goli Baje", "Masala Puri",
+    "Dahi Vada", "Papdi Chaat", "Aloo Chaat", "Paneer Tikka", "Tandoori Momos", "Seekh Kebab", "Galouti Kebab", "Nihari",
+    "Haleem", "Irani Chai", "Osmania Biscuit", "Rabri", "Baraf Ka Gola", "Kala Khatta", "Ganne Ka Juice", "Nimbu Soda",
+    "Jigarthanda", "Banta Soda", "Locho", "Sev Khamani", "Ghughra", "Khakhra", "Thepla", "Egg Roll",
+    "Chicken Lollipop", "Kulhad Chai"
   ],
   "International Dishes": [
     "Pizza", "Pasta", "Burger", "French Fries", "Hot Dog", "Sandwich", "Tacos", "Burrito", "Nachos", "Quesadilla",
