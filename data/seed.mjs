@@ -35,6 +35,20 @@ export const SEED = {
     "Priyanka Chopra", "Deepika Padukone", "Katrina Kaif", "Alia Bhatt", "Vidya Balan", "Kangana Ranaut",
     "Anushka Sharma", "Shraddha Kapoor", "Kriti Sanon", "Tabu", "Juhi Chawla", "Hema Malini"
   ],
+  "Bollywood Songs": [
+    "Mere Sapno Ki Rani", "Yeh Dosti", "Mehbooba Mehbooba", "Ek Do Teen", "Choli Ke Peeche", "Tujhe Dekha To",
+    "Mehndi Laga Ke Rakhna", "Didi Tera Devar Deewana", "Pehla Nasha", "Chaiyya Chaiyya", "Kuch Kuch Hota Hai",
+    "Koi Mil Gaya", "Dil Se Re", "Taal Se Taal Mila", "Radha Kaise Na Jale", "Bole Chudiyan", "Suraj Hua Maddham",
+    "Kal Ho Naa Ho", "It's the Time to Disco", "Dhoom Machale", "Kajra Re", "Beedi", "Chak De India",
+    "Masakali", "Zoobi Doobi", "All Izz Well", "Munni Badnaam Hui", "Sheila Ki Jawani", "Chammak Challo",
+    "Senorita", "Tum Hi Ho", "Badtameez Dil", "Balam Pichkari", "Kabira", "Lungi Dance", "London Thumakda",
+    "Gerua", "Tum Se Hi", "Tere Liye", "Kun Faya Kun", "Agar Tum Saath Ho", "Channa Mereya",
+    "Bulleya", "Kar Gayi Chull", "The Breakup Song", "Kala Chashma", "Tamma Tamma Again", "Ghungroo",
+    "Apna Time Aayega", "Ve Maahi", "Kesariya", "Jhoome Jo Pathaan", "Besharam Rang", "Chaleya", "What Jhumka",
+    "Zinda Banda", "Jai Ho", "Desi Girl", "Tujh Mein Rab Dikhta Hai", "Ainvayi Ainvayi", "Ishq Wala Love",
+    "Gallan Goodiyaan", "Tum Jo Aaye", "Pee Loon", "Aankh Marey", "Dilbar", "Mauja Hi Mauja", "Nagada Sang Dhol",
+    "Dola Re Dola", "Saiyaara", "Raataan Lambiyan"
+  ],
   "Indian Street Food": [
     "Pani Puri", "Bhel Puri", "Sev Puri", "Dahi Puri", "Pav Bhaji", "Vada Pav", "Misal Pav", "Dabeli", "Samosa",
     "Kachori", "Aloo Tikki", "Chole Bhature", "Momos", "Kathi Roll", "Dosa", "Idli", "Medu Vada", "Dhokla", "Khandvi",
