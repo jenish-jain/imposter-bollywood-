@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160f1f">
+<title>Imposter · Bollywood Edition</title>
+<style>
+  :root{--bg:#160f1f;--card:#241a31;--card2:#2f2340;--ink:#f6eefc;--mute:#b6a6c9;--acc:#ff4f8b;--acc2:#ffc23d;--ok:#3ddc97;--bad:#ff5d5d;--r:16px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a1f4d,transparent),var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  main{max-width:520px;margin:0 auto;padding:18px 16px 90px}
+  h1{font-size:28px;margin:8px 0 2px;letter-spacing:-.5px}
+  h1 span{color:var(--acc2)}
+  h2{font-size:18px;margin:0 0 10px}
+  .sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+  .card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0}
+  input,textarea,select{width:100%;background:var(--card2);color:var(--ink);border:1px solid #44345a;border-radius:12px;padding:12px;font:inherit}
+  textarea{min-height:140px;resize:vertical}
+  label{display:block;font-size:13px;color:var(--mute);margin:10px 0 6px}
+  button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 16px;background:var(--acc);color:#fff;width:100%;margin-top:10px;cursor:pointer}
+  button.sec{background:var(--card2);color:var(--ink)}
+  button.ghost{background:transparent;color:var(--mute);border:1px solid #44345a}
+  button.small{width:auto;padding:7px 11px;margin:0;font-size:13px}
+  button:disabled{opacity:.45}
+  .row{display:flex;gap:10px;align-items:center}
+  .row>*{flex:1}
+  .code{font:800 40px/1 ui-monospace,Menlo,monospace;letter-spacing:8px;color:var(--acc2);text-align:center;margin:6px 0}
+  .pl{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #35284a}
+  .pl:last-child{border:0}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
+  .dot.off{background:#665878}
+  .tag{font-size:11px;background:var(--card2);color:var(--acc2);padding:2px 7px;border-radius:99px}
+  .grow{flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:8px 12px;border-radius:99px;background:var(--card2);border:1px solid #44345a;font-size:14px;cursor:pointer;user-select:none}
+  .chip.on{background:var(--acc);border-color:var(--acc)}
+  .reveal{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:20px;background:linear-gradient(145deg,#3b2357,#241a31);cursor:pointer;padding:24px;user-select:none}
+  .reveal .big{font-size:30px;font-weight:800;line-height:1.15;margin:8px 0}
+  .reveal.imp{background:linear-gradient(145deg,#6b1530,#2a1420)}
+  .reveal .hint{color:var(--mute);font-size:14px}
+  .vote{display:flex;justify-content:space-between;align-items:center;background:var(--card2);padding:13px 14px;border-radius:12px;margin:8px 0;cursor:pointer;border:2px solid transparent}
+  .vote.sel{border-color:var(--acc)}
+  .bar{height:6px;background:var(--acc);border-radius:9px;margin-top:4px}
+  .center{text-align:center}
+  .mute{color:var(--mute)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;padding:11px 16px;border-radius:12px;font-size:14px;max-width:90%;z-index:9}
+  .tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#120c1acc;backdrop-filter:blur(10px);border-top:1px solid #2c2140;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabs button{background:transparent;color:var(--mute);margin:0;padding:10px}
+  .tabs button.on{color:var(--ink)}
+  .w{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #35284a;font-size:14px}
+  .switch{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .switch input{width:auto;transform:scale(1.3)}
+  a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="tabs"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LS = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+
+let pid = LS.get("pid"), room = LS.get("room"), myName = LS.get("name") || "";
+let S = null, tab = "game", revealed = false, lastRound = null, pollT = null, busy = false, pendingRender = false;
+let wordsData = null, wordsCat = "";
+
+const urlRoom = new URLSearchParams(location.search).get("room");
+if (urlRoom && urlRoom.toUpperCase() !== room) { room = urlRoom.toUpperCase(); pid = null; }
+
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+
+async function api(action, body = {}) {
+  try {
+    const r = await fetch("/api", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, pid, room, ...body }) });
+    const j = await r.json();
+    if (j.error) { toast(j.error); if (j.error === "Room not found") leave(true); return null; }
+    return j;
+  } catch { toast("Network hiccup — retrying"); return null; }
+}
+function setState(j) {
+  if (!j || !j.room) return;
+  S = j;
+  const rn = S.round?.no ?? null;
+  if (rn !== lastRound) { revealed = false; lastRound = rn; }
+  if (S.joined === false && pid) { pid = null; LS.set("pid", null); }
+  render();
+}
+async function act(action, body) { if (busy) return; busy = true; const j = await api(action, body); busy = false; setState(j); return j; }
+
+function poll() {
+  clearTimeout(pollT);
+  if (!room || !pid) return;
+  pollT = setTimeout(async () => { if (!document.hidden) setState(await api("state")); poll(); }, 1500);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && pid) api("state").then(setState); });
+
+async function createRoom() {
+  const name = $("#name").value.trim(); if (!name) return toast("Enter your name");
+  myName = name; LS.set("name", name); room = null;
+  const j = await api("create", { name });
+  if (j) { pid = j.pid; room = j.room; LS.set("pid", pid); LS.set("room", room); history.replaceState(null, "", "?room=" + room); setState(j); poll(); }
+}
+async function joinRoom() {
+  const name = $("#name").value.trim(), code = ($("#code")?.value || room || "").trim().toUpperCase();
+  if (!name) return toast("Enter your name"); if (code.length !== 4) return toast("Enter the 4-letter room code");
+  myName = name; LS.set("name", name); room = code;
+  const j = await api("join", { name });
+  if (j) { pid = j.pid; LS.set("pid", pid); LS.set("room", room); history.replaceState(null, "", "?room=" + room); setState(j); poll(); }
+}
+async function leave(silent) {
+  if (!silent && pid) await api("leave");
+  pid = null; room = null; S = null; LS.set("pid", null); LS.set("room", null); clearTimeout(pollT);
+  history.replaceState(null, "", location.pathname); render();
+}
+
+const isHost = () => S && S.hostId === S.me;
+const pname = (id) => S.players.find((p) => p.id === id)?.name || "?";
+
+/* ---------------- views ---------------- */
+function vJoin() {
+  const hasCode = !!room;
+  return `
+  <h1>Imposter <span>· Bollywood</span></h1>
+  <p class="sub">Everyone gets the secret word — except the imposter. Give one clue each, then vote.</p>
+  <div class="card">
+    <label>Your name</label><input id="name" maxlength="20" value="${esc(myName)}" placeholder="e.g. Jenish" autocomplete="off">
+    <label>Room code</label><input id="code" maxlength="4" value="${esc(hasCode ? room : "")}" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:4px" autocomplete="off">
+    <button onclick="joinRoom()">Join room</button>
+    <button class="sec" onclick="createRoom()">Create a new room</button>
+  </div>
+  <p class="sub center">Play together in the same room — each person uses their own phone.</p>`;
+}
+
+function vPlayers(showKick) {
+  return S.players.map((p) => `
+    <div class="pl"><span class="dot ${p.online ? "" : "off"}"></span>
+      <span class="grow">${esc(p.name)}${p.id === S.me ? " <span class='mute'>(you)</span>" : ""}</span>
+      ${p.id === S.hostId ? "<span class='tag'>HOST</span>" : ""}
+      <span class="mute" style="min-width:34px;text-align:right">${p.score} pt</span>
+      ${showKick && isHost() && p.id !== S.me ? `<button class="small ghost" onclick="act('kick',{target:'${p.id}'})">✕</button>` : ""}
+    </div>`).join("");
+}
+
+function vLobby() {
+  const st = S.settings, host = isHost();
+  const link = location.origin + "/?room=" + S.room;
+  const hostEl = S.players.find((p) => p.id === S.hostId);
+  return `
+  <div class="card center">
+    <div class="mute" style="font-size:13px">ROOM CODE</div>
+    <div class="code">${S.room}</div>
+    <button class="sec small" style="margin-top:6px" onclick="share('${link}')">Share invite link</button>
+  </div>
+  <div class="card"><h2>Players (${S.players.length})</h2>${vPlayers(true)}
+    ${!host && hostEl && !hostEl.online ? `<button class="sec" onclick="act('claimHost')">Host is away — become host</button>` : ""}
+  </div>
+  <div class="card">
+    <h2>Game settings ${host ? "" : "<span class='mute' style='font-size:13px;font-weight:400'>· host controls</span>"}</h2>
+    <label>Categories</label>
+    <div class="chips">${S.categories.map((c) => `<div class="chip ${st.categories.includes(c.name) ? "on" : ""}" ${host ? `onclick="toggleCat('${esc(c.name).replace(/'/g, "\\'")}')"` : ""}>${esc(c.name)} <span class="mute">${c.count}</span></div>`).join("")}</div>
+    <label>Mode</label>
+    <select ${host ? "" : "disabled"} onchange="act('settings',{settings:{mode:this.value}})">
+      <option value="classic" ${st.mode === "classic" ? "selected" : ""}>Classic — imposter is told they're the imposter</option>
+      <option value="decoy" ${st.mode === "decoy" ? "selected" : ""}>Undercover — imposter secretly gets a different word</option>
+    </select>
+    <div class="row" style="margin-top:4px">
+      <div><label>Imposters</label>
+        <select ${host ? "" : "disabled"} onchange="act('settings',{settings:{imposters:this.value}})">${[1, 2, 3].map((n) => `<option ${st.imposters == n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+    </div>
+    ${st.mode === "classic" ? `<div class="switch"><span>Show category to imposter</span><input type="checkbox" ${st.showCategory ? "checked" : ""} ${host ? "" : "disabled"} onchange="act('settings',{settings:{showCategory:this.checked}})"></div>` : ""}
+    ${host ? `<button onclick="act('start')" ${S.players.filter((p) => p.online).length < 3 ? "disabled" : ""}>Start round</button>
+      ${S.players.filter((p) => p.online).length < 3 ? `<p class="mute center" style="font-size:13px">Need at least 3 players online</p>` : ""}
+      <button class="ghost" onclick="if(confirm('Reset all scores?'))act('resetScores')">Reset scores</button>` : `<p class="mute center">Waiting for the host to start…</p>`}
+  </div>
+  <button class="ghost" onclick="if(confirm('Leave this room?'))leave()">Leave room</button>`;
+}
+
+function vCard() {
+  const r = S.round, c = r.card;
+  if (!r.inRound || !c) return `<div class="card center"><h2>Round in progress</h2><p class="mute">You'll be dealt in next round.</p></div>`;
+  if (!revealed) return `<div class="reveal" onclick="revealed=true;render()"><div style="font-size:44px">🎬</div><div class="big">Tap to reveal</div><div class="hint">Make sure no one's peeking</div></div>`;
+  if (c.imposter) return `<div class="reveal imp" onclick="revealed=false;render()"><div class="hint">You are the</div><div class="big">🕵️ IMPOSTER</div>
+    <div class="hint">${c.category ? `Category: <b>${esc(c.category)}</b>` : "No hints for you!"}<br>Blend in. Tap to hide.</div></div>`;
+  return `<div class="reveal" onclick="revealed=false;render()"><div class="hint">${esc(c.category)}</div><div class="big">${esc(c.word)}</div>
+    <div class="hint">${c.decoy ? "One player has a different word…<br>" : ""}Tap to hide</div></div>`;
+}
+
+function vReveal() {
+  return `
+  <div class="center mute" style="font-size:13px">ROUND ${S.round.no} · ROOM ${S.room}</div>
+  ${vCard()}
+  <div class="card center"><div class="mute">First clue from</div><div style="font-size:22px;font-weight:700">${esc(pname(S.round.starter))}</div>
+    <div class="mute" style="font-size:14px">then go around the circle — one word or phrase each</div></div>
+  ${isHost() ? `<button onclick="act('startVote')">Everyone's given clues → Start voting</button>` : `<p class="mute center">Host will open voting after the clue rounds</p>`}`;
+}
+
+function vVoting() {
+  const r = S.round;
+  const eligible = S.players.filter((p) => p.inRound);
+  const votedN = eligible.filter((p) => p.voted).length;
+  return `
+  <div class="center mute" style="font-size:13px">ROUND ${r.no} · VOTING · ${votedN}/${eligible.length} voted</div>
+  ${r.inRound ? `<div class="card"><h2>Who's the imposter?</h2>
+    ${eligible.filter((p) => p.id !== S.me).map((p) => `<div class="vote ${r.myVote === p.id ? "sel" : ""}" onclick="act('vote',{target:'${p.id}'})"><span>${esc(p.name)}</span><span>${p.voted ? "✓" : ""}</span></div>`).join("")}
+    <p class="mute" style="font-size:13px">${r.myVote ? "Vote locked in — you can change it until results." : "Tap a name to vote."}</p></div>` : ""}
+  <details class="card"><summary class="mute">Peek at my word again</summary>${vCard()}</details>
+  ${isHost() ? `<button class="sec" onclick="act('reveal')">Reveal results now</button>` : ""}`;
+}
+
+function vResults() {
+  const res = S.round.results, tally = res.tally || {};
+  const max = Math.max(1, ...Object.values(tally));
+  const sorted = S.players.filter((p) => p.inRound).sort((a, b) => (tally[b.id] || 0) - (tally[a.id] || 0));
+  return `
+  <div class="card center" style="background:${res.caught ? "#123d2d" : "#4a1426"}">
+    <div style="font-size:40px">${res.caught ? "🎉" : "😈"}</div>
+    <h2 style="font-size:22px;margin:4px 0">${res.caught ? "Imposter caught!" : "Imposter got away!"}</h2>
+    <div class="mute">The imposter${res.imposters.length > 1 ? "s were" : " was"}</div>
+    <div style="font-size:22px;font-weight:800;color:var(--acc2)">${res.imposters.map((id) => esc(pname(id))).join(", ")}</div>
+    <div class="mute" style="margin-top:10px">Secret word (${esc(res.category)})</div>
+    <div style="font-size:24px;font-weight:800">${esc(res.word)}</div>
+    ${res.decoy ? `<div class="mute">Imposter's word: <b>${esc(res.decoy)}</b></div>` : ""}
+    <div class="mute" style="font-size:13px;margin-top:8px">${res.caught ? "+1 to everyone who isn't the imposter" : "+2 to the imposter"}</div>
+  </div>
+  <div class="card"><h2>Votes</h2>${sorted.map((p) => `<div style="margin:8px 0"><div class="row"><span>${esc(p.name)}${res.imposters.includes(p.id) ? " 🕵️" : ""}</span><span class="mute" style="flex:none">${tally[p.id] || 0}</span></div><div class="bar" style="width:${((tally[p.id] || 0) / max) * 100}%"></div></div>`).join("")}</div>
+  <div class="card"><h2>Scoreboard</h2>${vPlayers(false)}</div>
+  ${isHost() ? `<button onclick="act('start')">Next round</button><button class="sec" onclick="act('lobby')">Back to lobby / settings</button>` : `<p class="mute center">Waiting for host…</p>`}`;
+}
+
+/* ---------------- words tab ---------------- */
+async function loadWords() { const j = await api("words"); if (j) { wordsData = j; if (!wordsCat) wordsCat = Object.keys(j.words)[0]; render(true); } }
+function vWords() {
+  if (!wordsData) { loadWords(); return `<p class="mute center">Loading word packs…</p>`; }
+  const cats = Object.keys(wordsData.words);
+  const list = wordsData.words[wordsCat] || [];
+  const custom = new Set(wordsData.custom[wordsCat] || []);
+  return `
+  <h1>Word packs</h1><p class="sub">Add your own titles — they're saved for everyone and show up as categories in the lobby.</p>
+  <div class="card"><h2>Add words</h2>
+    <label>Category (pick existing or type a new one)</label>
+    <input id="wcat" list="catlist" value="${esc(wordsCat)}" placeholder="e.g. 90s Bollywood, Office Jokes">
+    <datalist id="catlist">${cats.map((c) => `<option value="${esc(c)}">`).join("")}</datalist>
+    <label>Words — one per line</label>
+    <textarea id="wtext" placeholder="Jaane Bhi Do Yaaro&#10;Kal Ho Naa Ho&#10;Chalte Chalte"></textarea>
+    <button onclick="addWords()">Add to pack</button>
+  </div>
+  <div class="card"><div class="row"><h2 style="margin:0">Browse</h2>
+    <select style="flex:1.4" onchange="wordsCat=this.value;render(true)">${cats.map((c) => `<option ${c === wordsCat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+    <p class="mute" style="font-size:13px">${list.length} words · ones you added can be removed</p>
+    ${list.map((w) => `<div class="w"><span>${esc(w)}</span>${custom.has(w) ? `<button class="small ghost" onclick='removeWord(${JSON.stringify(wordsCat)},${JSON.stringify(w).replace(/'/g, "&#39;")})'>Remove</button>` : ""}</div>`).join("")}
+  </div>`;
+}
+async function addWords() {
+  const category = $("#wcat").value.trim(), text = $("#wtext").value;
+  if (!category) return toast("Give the category a name");
+  const j = await api("addWords", { category, text });
+  if (j) { toast(`Added ${j.added} new word${j.added === 1 ? "" : "s"}`); wordsCat = category; wordsData = null; $("#wtext").value = ""; loadWords(); if (pid) api("state").then(setState); }
+}
+async function removeWord(category, word) { if (!confirm(`Remove "${word}"?`)) return; if (await api("removeWord", { category, word })) { wordsData = null; loadWords(); } }
+
+/* ---------------- misc ---------------- */
+function toggleCat(c) {
+  const cur = new Set(S.settings.categories); cur.has(c) ? cur.delete(c) : cur.add(c);
+  act("settings", { settings: { categories: [...cur] } });
+}
+async function share(link) {
+  if (navigator.share) { try { await navigator.share({ title: "Join my Imposter game", text: `Room ${S.room}`, url: link }); return; } catch {} }
+  try { await navigator.clipboard.writeText(link); toast("Invite link copied"); } catch { prompt("Copy this link", link); }
+}
+
+function render(force) {
+  const ae = document.activeElement;
+  if (!force && ae && (ae.tagName === "TEXTAREA" || (ae.tagName === "INPUT" && ae.type !== "checkbox")) && $("#app").contains(ae)) { pendingRender = true; return; }
+  pendingRender = false;
+  let html;
+  if (tab === "words") html = vWords();
+  else if (!pid || !S) html = vJoin();
+  else html = { lobby: vLobby, reveal: vReveal, voting: vVoting, results: vResults }[S.phase]();
+  $("#app").innerHTML = html;
+  $("#tabs").innerHTML = `<div class="tabs"><button class="${tab === "game" ? "on" : ""}" onclick="tab='game';render(true)">🎭 Game</button><button class="${tab === "words" ? "on" : ""}" onclick="tab='words';render(true)">📝 Words</button></div>`;
+}
+document.addEventListener("focusout", () => setTimeout(() => { if (pendingRender) render(); }, 50));
+
+render();
+if (pid && room) api("state").then((j) => { if (j) setState(j); else leave(true); poll(); });
+</script>
+</body>
+</html>
