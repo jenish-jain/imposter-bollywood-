@@ -8,7 +8,7 @@ A party word game for phones. Everyone gets the secret word except the imposter,
 - Modes: **Classic** (imposter knows, optional category hint) and **Undercover** (imposter secretly gets a different word from the same category)
 
 ## How to play
-1. One person opens **https://imposter-bollywood.netlify.app** → enters name → **Create a new room**.
+1. One person opens **https://imposter-jenish.netlify.app** → enters name → **Create a new room**.
 2. Tap **Share invite link** and send it on WhatsApp. Friends open it, enter a name, and join (3+ players).
 3. Host picks categories, mode and number of imposters → **Start round**.
 4. Everyone taps the card to see their word privately. The imposter sees 🕵️ instead (or a different word in Undercover mode).
@@ -19,7 +19,7 @@ A party word game for phones. Everyone gets the secret word except the imposter,
 Add your own titles anytime from the **📝 Words** tab (one per line; new category names create new packs).
 
 ## Deploy
-Pushes to `main` deploy via GitHub Actions (`.github/workflows/deploy.yml`). One-time setup: add a repo secret `NETLIFY_AUTH_TOKEN` (Netlify → User settings → Applications → Personal access tokens).
+The repo is linked to the Netlify project **imposter-jenish**; every push to `main` builds and deploys automatically (settings in `netlify.toml`).
 
 ## Stack
 Static `public/index.html` + one Netlify Function (`netlify/functions/api.mjs`) with room state in Netlify Blobs. Phones poll every 1.5s.
