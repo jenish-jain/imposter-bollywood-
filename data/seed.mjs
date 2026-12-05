@@ -81,6 +81,16 @@ export const SEED = {
     "Phineas and Ferb", "Kung Fu Panda", "Peppa Pig", "Looney Tunes", "Bugs Bunny", "Road Runner", "Richie Rich",
     "Gattu Battu", "Pakdam Pakdai", "Kicko & Super Speedo"
   ],
+  // Adult pack: never selected by default; host opts in. Deliberately excludes
+  // caste, religious, gender and sexuality-based slurs.
+  "Desi Gaaliyan (18+)": [
+    "Kamina", "Harami", "Saala", "Kutta", "Kutti", "Ullu Ka Pattha", "Gadha", "Bewakoof", "Nalayak",
+    "Nikamma", "Chirkut", "Lukkha", "Tharki", "Chapri", "Gawar", "Dhakkan", "Bhondu", "Fattu", "Chomu",
+    "Ghonchu", "Tatti", "Bakchod", "Chutiya", "Gandu", "Bhosdike", "Bhenchod", "Madarchod", "Behen Ke Laude",
+    "Lavde", "Jhaatu", "Tatti Ke Keede", "Suar", "Kutte Ki Dum", "Ghanta", "Bhadwa", "Haramkhor", "Kaminey",
+    "Abe Saale", "Teri Maa Ki", "Bawasir", "Choo", "Gadhe Ki Aulaad", "Bandar", "Bhains Ki Aankh", "Lallu",
+    "Pagal", "Bheja Fry"
+  ],
   "Indian Places": [
     "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Ahmedabad", "Pune", "Jaipur", "Goa", "Kashmir",
     "Ladakh", "Manali", "Shimla", "Rishikesh", "Varanasi", "Agra", "Udaipur", "Jaisalmer", "Kutch", "Somnath",
