@@ -84,12 +84,15 @@ export const SEED = {
   // Adult pack: never selected by default; host opts in. Deliberately excludes
   // caste, religious, gender and sexuality-based slurs.
   "Desi Gaaliyan (18+)": [
-    "Kamina", "Harami", "Saala", "Kutta", "Kutti", "Ullu Ka Pattha", "Gadha", "Bewakoof", "Nalayak",
-    "Nikamma", "Chirkut", "Lukkha", "Tharki", "Chapri", "Gawar", "Dhakkan", "Bhondu", "Fattu", "Chomu",
-    "Ghonchu", "Tatti", "Bakchod", "Chutiya", "Gandu", "Bhosdike", "Bhenchod", "Madarchod", "Behen Ke Laude",
-    "Lavde", "Jhaatu", "Tatti Ke Keede", "Suar", "Kutte Ki Dum", "Ghanta", "Bhadwa", "Haramkhor", "Kaminey",
-    "Abe Saale", "Teri Maa Ki", "Bawasir", "Choo", "Gadhe Ki Aulaad", "Bandar", "Bhains Ki Aankh", "Lallu",
-    "Pagal", "Bheja Fry"
+    "Gobar Ganesh", "Akal Ke Andhe", "Ullu Ka Pattha", "Gadhe Ki Aulaad", "Naali Ka Keeda", "Do Kaudi Ka Aadmi",
+    "Thali Ka Baingan", "Bin Pende Ka Lota", "Ghoda Gadha Ek Samaan", "Dimaag Ka Dahi", "Bheja Fry", "Chalta Phirta Tempo",
+    "Bhains Ke Aage Been", "Kachre Ka Dabba", "Sadda Hua Tamatar", "Basi Kadhi Mein Ubaal", "Chaar Sau Bees",
+    "Phatichar", "Kaanjar Kahin Ka", "Tharki Buddha", "Chhapri Ka Sardar", "Ghanta Expert", "Uncle Ji Ka WhatsApp Forward",
+    "Gully Ka Don", "Udta Teer", "Bakchodi Ka Brand Ambassador", "Kaddu Ki Sabzi", "Aloo Ka Paratha Brain",
+    "Paneer Ka Jhol", "Chirkut Champion", "Jugaadu Jaanwar", "Fattu Fauji", "Hawabaaz Hero", "Bhaukaal Bhaiya",
+    "Ulta Chashma", "Kuch Bhi Kumar", "Ganjedi Guru", "Tubelight", "Ande Ka Funda", "Mooh Mein Dahi Jamaa Hai",
+    "Ghar Ka Na Ghaat Ka", "Teri Shakal Pe Barah Baj Gaye", "Chomu Chachu", "Lafanga Parinda", "Dhakkan Dalle",
+    "Kumbhkaran Ki Aulaad", "Sukha Launda", "Gol Gappe Ka Paani", "Bhondu Baba", "Kamina Kalakar"
   ],
   "Indian Places": [
     "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Ahmedabad", "Pune", "Jaipur", "Goa", "Kashmir",
