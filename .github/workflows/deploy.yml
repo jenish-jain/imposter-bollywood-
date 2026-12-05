@@ -1,0 +1,37 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: netlify-prod
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      # Site ID is not secret; this is the "imposter-bollywood" Netlify project.
+      NETLIFY_SITE_ID: c9264488-294a-42ca-8a53-03f6febaa82b
+    steps:
+      - name: Check Netlify token
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ]; then
+            echo "::error::Add a repo secret named NETLIFY_AUTH_TOKEN (Netlify → User settings → Applications → Personal access tokens)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Deploy (production)
+        run: npx -y netlify-cli@latest deploy --build --prod --message "GitHub ${{ github.sha }}"
