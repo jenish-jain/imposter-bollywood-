@@ -41,6 +41,32 @@ export const SEED = {
     "Fafda", "Jalebi", "Khaman", "Chaat", "Raj Kachori", "Pakora", "Bread Pakora", "Kulfi", "Falooda", "Lassi",
     "Masala Chai", "Maggi", "Chicken 65", "Biryani", "Shawarma", "Frankie", "Poha"
   ],
+  "Indian Brands & Products": [
+    "Parle-G", "Maggi", "Amul Butter", "Frooti", "Thums Up", "Limca", "Rasna", "Bournvita", "Horlicks", "Boost",
+    "Complan", "Haldiram's Bhujia", "Kurkure", "Uncle Chipps", "Hide & Seek", "Good Day", "Monaco", "Krackjack",
+    "Bourbon", "Dairy Milk", "5 Star", "Melody", "Pulse Candy", "Mango Bite", "Eclairs", "Pan Pasand", "Poppins",
+    "Gems", "Kwality Walls", "Vadilal", "Real Juice", "Paper Boat", "Tata Salt", "Tata Tea", "Red Label", "Brooke Bond",
+    "MDH Masala", "Everest Masala", "Fortune Oil", "Aashirvaad Atta", "Dettol", "Lifebuoy", "Lux", "Santoor",
+    "Cinthol", "Medimix", "Boroline", "Vicks VapoRub", "Zandu Balm", "Moov", "Iodex", "Hajmola", "Pudin Hara",
+    "Eno", "Dabur Chyawanprash", "Colgate", "Pepsodent", "Close-Up", "Fair & Lovely", "Parachute Coconut Oil",
+    "Navratna Oil", "Surf Excel", "Nirma", "Rin", "Vim Bar", "Harpic", "Good Knight", "All Out", "Hit",
+    "Fevicol", "Fevikwik", "Asian Paints", "Camlin", "Classmate", "Natraj Pencil", "Reynolds Pen", "Bajaj Chetak",
+    "Hero Honda Splendor", "Royal Enfield", "Maruti 800", "Tata Nano", "Mahindra Thar", "Ambassador Car",
+    "Godrej Almirah", "Prestige Cooker", "Hawkins Cooker", "Usha Fan", "Videocon", "Onida TV", "Bata", "Paragon Chappal",
+    "Titan Watch", "HMT Watch", "Raymond", "Bisleri", "Kinley", "Swiggy", "Zomato", "Paytm", "Flipkart", "Jio"
+  ],
+  "Cartoons": [
+    "Chhota Bheem", "Motu Patlu", "Little Singham", "Mighty Raju", "Roll No. 21", "Bal Ganesh", "Hanuman", "Krishna",
+    "Shiva", "Oggy and the Cockroaches", "Doraemon", "Shin-chan", "Ninja Hattori", "Perman", "Kiteretsu", "Pokemon",
+    "Beyblade", "Dragon Ball Z", "Naruto", "Tom and Jerry", "Mickey Mouse", "Donald Duck", "Scooby-Doo",
+    "The Flintstones", "The Jetsons", "Popeye", "Johnny Bravo", "Dexter's Laboratory", "The Powerpuff Girls",
+    "Courage the Cowardly Dog", "Ed, Edd n Eddy", "Samurai Jack", "Ben 10", "Kids Next Door", "Swat Kats",
+    "He-Man", "Captain Planet", "Spider-Man", "Batman", "Superman", "Pink Panther", "Mr. Bean", "Noddy",
+    "Bob the Builder", "Pingu", "Tenali Raman", "Akbar Birbal", "Vikram Betaal", "Chacha Chaudhary", "Malgudi Days",
+    "Jungle Book", "Duck Tales", "Talespin", "Chip 'n Dale", "Recess", "SpongeBob SquarePants",
+    "Phineas and Ferb", "Kung Fu Panda", "Peppa Pig", "Looney Tunes", "Bugs Bunny", "Road Runner", "Richie Rich",
+    "Gattu Battu", "Pakdam Pakdai", "Kicko & Super Speedo"
+  ],
   "Indian Places": [
     "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Ahmedabad", "Pune", "Jaipur", "Goa", "Kashmir",
     "Ladakh", "Manali", "Shimla", "Rishikesh", "Varanasi", "Agra", "Udaipur", "Jaisalmer", "Kutch", "Somnath",
