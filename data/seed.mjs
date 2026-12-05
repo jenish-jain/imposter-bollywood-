@@ -89,7 +89,14 @@ export const SEED = {
     "Ghonchu", "Tatti", "Bakchod", "Chutiya", "Gandu", "Bhosdike", "Bhenchod", "Madarchod", "Behen Ke Laude",
     "Lavde", "Jhaatu", "Tatti Ke Keede", "Suar", "Kutte Ki Dum", "Ghanta", "Bhadwa", "Haramkhor", "Kaminey",
     "Abe Saale", "Teri Maa Ki", "Bawasir", "Choo", "Gadhe Ki Aulaad", "Bandar", "Bhains Ki Aankh", "Lallu",
-    "Pagal", "Bheja Fry"
+    "Pagal", "Bheja Fry",
+    "Chutiyapa Ka Chairman", "Gandu Gang Ka Leader", "Bhosdike Ka Bhoot", "Jhaatu Jalebi", "Lavde Ka Lassi",
+    "Tatti Ka Toffee", "Bakchodi Ka Badshah", "Harami Ka Hafta", "Kamine Ki Kulfi", "Saale Ka Samosa",
+    "Gaand Mein Garmi", "Lund Fakir", "Jhant Barabar Akal", "Bhosdi Ka Bluetooth", "Chutiye Ka Charger",
+    "Madarchod Mafia", "Bhenchod Bhajan Mandali", "Gandu Ki Gaadi", "Jhaatu Ka Jhunjhuna", "Lavde Ka Laddoo",
+    "Harami Haathi", "Kutte Ka Kabaab", "Suar Ka Sandwich", "Ullu Ka Upgrade", "Gadhe Ka Google",
+    "Tatti Ka Tsunami", "Chutiya Certified", "Bakchod Ki Baraat", "Gaand Phat Ke Haath Mein", "Jhaatu Ke Jhumke",
+    "Lavde Ki Line", "Bhosdi Ki Biryani", "Kamine Ki Khichdi", "Ghanta Ka Gyaan", "Fattu Ka Phone"
   ],
   "Indian Places": [
     "Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Ahmedabad", "Pune", "Jaipur", "Goa", "Kashmir",
