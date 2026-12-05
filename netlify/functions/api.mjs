@@ -35,7 +35,7 @@ async function updateCustom(fn) {
     const cur = await s.getWithMetadata("custom", { type: "json" });
     const data = cur?.data || {};
     const result = fn(data);
-    const opts = cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true };
+    const opts = i === 7 ? {} : cur ? (cur.etag ? { onlyIfMatch: cur.etag } : {}) : { onlyIfNew: true };
     const r = await s.setJSON("custom", data, opts);
     if (r?.modified !== false) return result;
     await sleep(30 + randomInt(120));
@@ -49,15 +49,20 @@ const code = () => Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[ra
 
 async function updateRoom(id, fn, { create = false } = {}) {
   const s = rooms();
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 6; i++) {
     const cur = await s.getWithMetadata(id, { type: "json" });
     if (!cur && !create) fail("Room not found");
     const room = cur?.data || newRoom(id);
     const res = await fn(room);
     if (res === NOWRITE) return room;
     room.updatedAt = Date.now();
-    const r = await s.setJSON(id, room, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true });
+    const last = i === 5;
+    // Conditional write first; if it keeps getting rejected, fall back to a plain write
+    // (a party game can tolerate a rare lost update better than a stuck room).
+    const opts = last ? {} : cur ? (cur.etag ? { onlyIfMatch: cur.etag } : {}) : { onlyIfNew: true };
+    const r = await s.setJSON(id, room, opts);
     if (r?.modified !== false) return room;
+    console.warn("conditional write rejected", { id, attempt: i, etag: cur?.etag });
     await sleep(30 + randomInt(150));
   }
   fail("Room busy, try again");
