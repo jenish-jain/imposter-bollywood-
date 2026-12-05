@@ -77,6 +77,20 @@ export const SEED = {
     "Godrej Almirah", "Prestige Cooker", "Hawkins Cooker", "Usha Fan", "Videocon", "Onida TV", "Bata", "Paragon Chappal",
     "Titan Watch", "HMT Watch", "Raymond", "Bisleri", "Kinley", "Swiggy", "Zomato", "Paytm", "Flipkart", "Jio"
   ],
+  "Ad Jingles & Taglines": [
+    "Washing Powder Nirma", "Hamara Bajaj", "Amul Doodh Peeta Hai India", "Utterly Butterly Delicious",
+    "Kuch Meetha Ho Jaaye", "Thanda Matlab Coca-Cola", "Taste Bhi Health Bhi", "I Love You Rasna", "Dhara Dhara",
+    "Ye Dil Maange More", "Daag Achhe Hain", "Mile Sur Mera Tumhara", "Yeh Fevicol Ka Mazboot Jod Hai",
+    "Hum Hain Na", "Har Ghar Kuch Kehta Hai", "Bajaate Raho", "Zor Ka Jhatka Dheere Se Lage", "Lijjat Papad",
+    "Vicks Ki Goli Lo", "Pan Pasand Ki Baat", "Thoda Sa Pyaar Hua Hai", "Kya Aap Close-Up Karte Hain",
+    "Bournvita Tayyari Jeet Ki", "Har Ek Friend Zaroori Hota Hai", "Jo Biwi Se Kare Pyaar", "Jab Ghar Ki Raunak Badhani Ho",
+    "Doodh Doodh Doodh", "Boost Is The Secret Of My Energy", "Mummy Bhook Lagi", "Bas Do Minute",
+    "Hutch Pug Dog", "You and I in This Beautiful World", "Sabse Tez", "Kurkure Tedha Hai Par Mera Hai",
+    "Pappu Pass Ho Gaya", "Live Life King Size", "Desh Ki Dhadkan", "Dimaag Ki Batti Jala De", "Chal Meri Luna",
+    "Taste The Thunder", "Ghadi Detergent Pehle Istemal Karein", "Melody Itni Chocolaty Kyun Hai",
+    "Liril Waterfall Girl", "Wherever You Go Our Network Follows", "Sach Mein Dettol", "Lifebuoy Hai Jahan Tandurusti Hai Wahan",
+    "Surf Excel Hai Na", "Asli Swaad Zindagi Ka", "Cadbury Cricket Dance", "Onida Devil"
+  ],
   "Cartoons": [
     "Chhota Bheem", "Motu Patlu", "Little Singham", "Mighty Raju", "Roll No. 21", "Bal Ganesh", "Hanuman", "Krishna",
     "Shiva", "Oggy and the Cockroaches", "Doraemon", "Shin-chan", "Ninja Hattori", "Perman", "Kiteretsu", "Pokemon",
